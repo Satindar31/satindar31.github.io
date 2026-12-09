@@ -5,6 +5,7 @@ import Layout from "../layouts/Layout.astro";
 const email = "ibrahim@i.is-a.dev";
 const contacts = [
   { label: "Email", detail: email, href: `mailto:${email}` },
+  { label: "PGP public key", detail: "Download", href: "/pgp.asc", download: "ibrahim-asif-pgp.asc" },
   { label: "GitHub", detail: "satindar31", href: "https://github.com/satindar31" },
   { label: "Discord", href: "https://discord.com/users/713254655999868931" },
   { label: "X", detail: "@satindar31", href: "https://twitter.com/satindar31" },
@@ -18,14 +19,24 @@ const contacts = [
       <p>I’m exploring a career in aviation.</p>
 
       <nav class="contacts" aria-label="Contact and social profiles">
-        {contacts.map(({ label, detail, href }) => {
+        {contacts.map(({ label, detail, href, download }) => {
           const external = href.startsWith("https:");
 
           return (
-            <a href={href} target={external ? "_blank" : undefined} rel={external ? "noopener noreferrer" : undefined}>
+            <a
+              href={href}
+              download={download}
+              target={external ? "_blank" : undefined}
+              rel={external ? "noopener noreferrer" : undefined}
+            >
               <span class="contact-label">{label}</span>
               {detail && <span class="contact-detail">{detail}</span>}
-              <Icon class="contact-arrow" name="tabler:arrow-up-right" size={16} aria-hidden="true" />
+              <Icon
+                class="contact-arrow"
+                name={download ? "tabler:download" : "tabler:arrow-up-right"}
+                size={16}
+                aria-hidden="true"
+              />
             </a>
           );
         })}
@@ -145,7 +156,7 @@ const contacts = [
     }
 
     .contacts a {
-      min-height: 2.25rem;
+      min-height: 2rem;
     }
 
     .webring a {

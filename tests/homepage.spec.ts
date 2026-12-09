@@ -1,3 +1,4 @@
+import { readFile } from "node:fs/promises";
 import { expect, test } from "@playwright/test";
 
 test("the homepage loads its styles and Instrument Sans without asset requests", async ({ page }) => {
@@ -27,6 +28,7 @@ test("the homepage shows Ibrahim’s name and all contact and webring links", as
 
   const contactLinks = {
     "Email ibrahim@i.is-a.dev": "mailto:ibrahim@i.is-a.dev",
+    "PGP public key Download": "/pgp.asc",
     "GitHub satindar31": "https://github.com/satindar31",
     Discord: "https://discord.com/users/713254655999868931",
     "X @satindar31": "https://twitter.com/satindar31",
@@ -35,6 +37,14 @@ test("the homepage shows Ibrahim’s name and all contact and webring links", as
   for (const [name, href] of Object.entries(contactLinks)) {
     await expect(page.getByRole("link", { name, exact: true })).toHaveAttribute("href", href);
   }
+
+  const [download] = await Promise.all([
+    page.waitForEvent("download"),
+    page.getByRole("link", { name: "PGP public key Download", exact: true }).click(),
+  ]);
+  expect(download.suggestedFilename()).toBe("ibrahim-asif-pgp.asc");
+  const publicKey = await readFile(await download.path(), "utf8");
+  expect(publicKey).toMatch(/^-----BEGIN PGP PUBLIC KEY BLOCK-----\r?\n[\s\S]+\r?\n-----END PGP PUBLIC KEY BLOCK-----\s*$/);
 
   const webring = page.getByRole("navigation", { name: "horsering" }).getByRole("link");
   await expect(webring).toHaveCount(4);
