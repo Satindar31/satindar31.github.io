@@ -1,23 +1,57 @@
-import { test, expect } from "@playwright/test";
+import { expect, test } from "@playwright/test";
 
-test("home page title check", async ({ page }) => {
-  await page.goto("http://localhost:4321");
-  // Expect a title "to contain" a substring.
-  await expect(page).toHaveTitle("Satindar's Den");
+test("the homepage shows Ibrahim’s name and all contact and webring links", async ({ page }) => {
+  await page.goto("/");
+
+  await expect(page).toHaveTitle("Ibrahim Asif");
+  await expect(page.getByRole("heading", { level: 1, name: "Ibrahim Asif" })).toBeVisible();
+  await expect(page.getByRole("main").getByRole("img")).toHaveCount(0);
+
+  const contactLinks = {
+    "Email ibrahim@i.is-a.dev": "mailto:ibrahim@i.is-a.dev",
+    "GitHub satindar31": "https://github.com/satindar31",
+    Discord: "https://discord.com/users/713254655999868931",
+    "X @satindar31": "https://twitter.com/satindar31",
+  };
+
+  for (const [name, href] of Object.entries(contactLinks)) {
+    await expect(page.getByRole("link", { name, exact: true })).toHaveAttribute("href", href);
+  }
+
+  const webring = page.getByRole("navigation", { name: "horsering" }).getByRole("link");
+  await expect(webring).toHaveCount(4);
+  await expect(webring.nth(0)).toHaveAttribute("href", "https://horser.ing/prev/satindar");
+  await expect(webring.nth(1)).toHaveText("horsering");
+  await expect(webring.nth(1)).toHaveAttribute("href", "https://horser.ing");
+  await expect(webring.nth(2)).toHaveText("🐴");
+  await expect(webring.nth(2)).toHaveAccessibleName("Random site");
+  await expect(webring.nth(2)).toHaveAttribute("href", "https://horser.ing/rand");
+  await expect(webring.nth(3)).toHaveAttribute("href", "https://horser.ing/next/satindar");
 });
 
-test("home page h1 check", async ({ page }) => {
-  await page.waitForTimeout(10000);
-  await page.goto("http://localhost:4321");
+const viewports = [
+  { width: 1440, height: 900 },
+  { width: 1280, height: 720 },
+  { width: 390, height: 667 },
+  { width: 320, height: 480 },
+  { width: 320, height: 400 },
+  { width: 667, height: 375 },
+  { width: 568, height: 320 },
+];
 
-  setTimeout(async () => {
-    await expect(page.locator("h1")).toContainText("Welcome to Satindar's Den");
-  }, 5000);
-});
+for (const viewport of viewports) {
+  test(`the page fits the ${viewport.width} × ${viewport.height} viewport`, async ({ page }) => {
+    await page.setViewportSize(viewport);
+    await page.goto("/");
+    await page.evaluate(() => document.fonts.ready);
 
-test("home page image check", async ({ page }) => {
-  await page.goto("http://localhost:4321");
-  // Expect an image to be present in the page.
-  await expect(page.locator("img")).toBeVisible();
-})
+    await expect(page.getByRole("main")).toBeInViewport({ ratio: 1 });
+    await expect(page.getByRole("contentinfo")).toBeInViewport({ ratio: 1 });
 
+    const pageSize = await page.evaluate(() => ({
+      width: document.documentElement.scrollWidth,
+      height: document.documentElement.scrollHeight,
+    }));
+    expect(pageSize).toEqual(viewport);
+  });
+}

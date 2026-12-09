@@ -1,103 +1,155 @@
 ---
+import { Icon } from "astro-icon/components";
 import Layout from "../layouts/Layout.astro";
 
-import { Icon } from "astro-icon/components";
+const email = "ibrahim@i.is-a.dev";
+const contacts = [
+  { label: "Email", detail: email, href: `mailto:${email}` },
+  { label: "GitHub", detail: "satindar31", href: "https://github.com/satindar31" },
+  { label: "Discord", href: "https://discord.com/users/713254655999868931" },
+  { label: "X", detail: "@satindar31", href: "https://twitter.com/satindar31" },
+];
 ---
 
-<Layout title="Satindar's Den">
-  <main class="flex flex-col h-screen items-center bg-white gap-8 p-4 m-auto">
-    <div class="typewriter">
-      <h1 class="hover:text-white duration-75 text-[#000] font-bold text-5xl antialiased">
-        Welcome to Satindar's Den
-      </h1>
-    </div>
-    <div class="grid grid-cols-2 gap-2 max-w-screen-lg text-[#0C0C0C]">
-      <div>
-        <p class="text-3xl font-black pb-3">Hi, I am Satindar</p>
-        <p class="text-2xl font-semibold pb-3">Fullstack web dev</p>
-        <p class="font-bold pb-3">2+ years of experience</p>
-        <p class="pb-3">
-          Lorem ipsum dolor sit amet consectetur, adipisicing elit. Illo, quo
-          nostrum deserunt mollitia eum ipsam officiis quae laudantium laborum
-          debitis.
-        </p>
-        <a href="mailto:satindar31@tutanota.com"
-          ><button
-            class="bg-[#edf2ec] w-full h-12 text-left flex gap-2 text-lg items-center p-3 rounded-md hover:mb-2 hover:shadow-md duration-200"
-            ><Icon name="ic:round-email" /><span class="font-semibold"
-              >Contact Me</span
-            ></button
-          ></a
-        >
-        <div class="flex flex-row gap-4 text-lg mt-2 w-full justify-center">
-          <a target="_blank" href="https://discord.com/users/713254655999868931"
-            ><Icon
-              class="hover:text-[#5865F2] hover:shadow-sm duration-200"
-              name="ic:round-discord"
-              size={32}
-            /></a
-          >
-          <a target="_blank" href="https://github.com/satindar31"
-            ><Icon
-              class="hover:shadow-sm duration-200"
-              name="mdi:github"
-              size={32}
-            /></a
-          >
-          <a target="_blank" href="https://twitter.com/satindar31"
-            ><Icon
-              class="hover:text-[#08a0e9] hover:shadow-sm duration-200"
-              name="mdi:twitter"
-              size={32}
-            /></a
-          >
-        </div>
-<a href="https://horser.ing/prev/satindar">←</a>
-<a href="https://horser.ing">horsering</a>
-<a href="https://horser.ing/rand">🐴</a>
-<a href="https://horser.ing/next/satindar">→</a>
-      </div>
+<Layout title="Ibrahim Asif" description="Ibrahim Asif’s personal site and contact links.">
+  <div class="page">
+    <main>
+      <h1>Ibrahim Asif</h1>
+      <p>I’m exploring a career in aviation.</p>
 
-      <div>
-        <img
-          class="hover:shadow-lg duration-300 shadow-black rounded-full"
-          src="./photo.png"
-          alt="profile photo"
-        />
-      </div>
-    </div>
-  </main>
+      <nav class="contacts" aria-label="Contact and social profiles">
+        {contacts.map(({ label, detail, href }) => {
+          const external = href.startsWith("https:");
+
+          return (
+            <a href={href} target={external ? "_blank" : undefined} rel={external ? "noopener noreferrer" : undefined}>
+              <span class="contact-label">{label}</span>
+              {detail && <span class="contact-detail">{detail}</span>}
+              <Icon class="contact-arrow" name="tabler:arrow-up-right" size={16} aria-hidden="true" />
+            </a>
+          );
+        })}
+      </nav>
+    </main>
+
+    <footer>
+      <nav class="webring" aria-label="horsering">
+        <a href="https://horser.ing/prev/satindar" aria-label="Previous site" title="Previous site">
+          <Icon name="tabler:arrow-left" size={17} aria-hidden="true" />
+        </a>
+        <a href="https://horser.ing">horsering</a>
+        <a href="https://horser.ing/rand" aria-label="Random site" title="Random site">🐴</a>
+        <a href="https://horser.ing/next/satindar" aria-label="Next site" title="Next site">
+          <Icon name="tabler:arrow-right" size={17} aria-hidden="true" />
+        </a>
+      </nav>
+    </footer>
+  </div>
 </Layout>
 
 <style>
-  .typewriter h1 {
-    overflow: hidden;
-    border-right: 0.15em solid orange;
-    white-space: nowrap;
-    margin: 0 auto;
-    letter-spacing: 0.10em;
-    animation:
-      typing 5s steps(40, end),
-      blink-caret 0.75s step-end infinite;
+  .page {
+    display: grid;
+    grid-template-rows: minmax(min-content, 1fr) auto;
+    min-height: 100vh;
+    min-height: 100dvh;
   }
 
-  @keyframes typing {
-    from {
-      width: 0;
-    }
-    to {
-      width: 100%;
-    }
+  main {
+    align-self: center;
+    width: min(calc(100% - 2.5rem), 29rem);
+    margin-inline: auto;
+    padding-block: clamp(1rem, 4dvh, 2.5rem);
   }
 
-  /* The typewriter cursor effect */
-  @keyframes blink-caret {
-    from,
-    to {
-      border-color: transparent;
+  h1 {
+    margin: 0;
+    font-size: clamp(2.5rem, 6vw, 3.75rem);
+    font-weight: 650;
+    letter-spacing: -0.055em;
+    line-height: 1.05;
+  }
+
+  p {
+    margin: 0.65rem 0 0;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  .contacts {
+    margin-top: clamp(1rem, 4dvh, 2rem);
+    border-top: 1px solid var(--rule);
+  }
+
+  .contacts a {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto 1rem;
+    align-items: center;
+    gap: 0.65rem;
+    min-height: 2.875rem;
+    padding-block: 0.25rem;
+    border-bottom: 1px solid var(--rule);
+    font-size: 0.9375rem;
+  }
+
+  .contact-label {
+    font-weight: 600;
+  }
+
+  .contact-detail,
+  .contact-arrow {
+    color: var(--muted);
+  }
+
+  .contact-arrow {
+    grid-column: 3;
+  }
+
+  footer {
+    display: grid;
+    place-items: center;
+    min-height: clamp(3rem, 8dvh, 4.5rem);
+  }
+
+  .webring {
+    display: flex;
+    align-items: center;
+    color: var(--muted);
+    font-size: 0.8125rem;
+  }
+
+  .webring a {
+    display: grid;
+    place-items: center;
+    min-width: 2.5rem;
+    min-height: 2.75rem;
+    padding-inline: 0.5rem;
+  }
+
+  .contacts a:hover,
+  .contacts a:hover .contact-detail,
+  .contacts a:hover .contact-arrow,
+  .webring a:hover {
+    color: var(--accent);
+  }
+
+  .contacts a:hover .contact-label,
+  .webring a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  @media (max-height: 26rem) {
+    main {
+      padding-block: 0.5rem;
     }
-    50% {
-      border-color: orange;
+
+    .contacts a {
+      min-height: 2.25rem;
+    }
+
+    .webring a {
+      min-height: 2.125rem;
     }
   }
 </style>
