@@ -28,7 +28,11 @@ const { title, description } = Astro.props;
     font-family: "Instrument Sans";
     src: url("/fonts/instrument-sans.woff2") format("woff2");
     font-weight: 400 700;
-    font-display: swap;
+    font-display: block;
+  }
+
+  *, ::before, ::after {
+    box-sizing: border-box;
   }
 
   :root {
@@ -40,10 +44,22 @@ const { title, description } = Astro.props;
     color: var(--ink);
     background: var(--paper);
     font-family: "Instrument Sans", system-ui, sans-serif;
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
   }
 
   body {
     margin: 0;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: inherit;
+  }
+
+  svg {
+    display: block;
   }
 
   :focus-visible {

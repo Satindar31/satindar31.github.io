@@ -1,6 +1,6 @@
 import { defineConfig, devices } from '@playwright/test';
 
-const baseURL = 'http://127.0.0.1:4321';
+const baseURL = 'http://127.0.0.1:4173';
 
 /**
  * Read environment variables from file.
@@ -69,10 +69,10 @@ export default defineConfig({
     // },
   ],
 
-  /* Run your local dev server before starting the tests */
+  /* Test the built site so the font optimization runs before the browser checks. */
   webServer: {
-    command: 'pnpm dev --host 127.0.0.1 --port 4321',
+    command: 'pnpm build && pnpm preview --host 127.0.0.1 --port 4173',
     url: baseURL,
-    reuseExistingServer: !process.env.CI,
+    timeout: 120_000,
   },
 });

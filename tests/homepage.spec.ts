@@ -1,5 +1,23 @@
 import { expect, test } from "@playwright/test";
 
+test("the homepage loads its styles and Instrument Sans without asset requests", async ({ page }) => {
+  const requests: string[] = [];
+  page.on("request", (request) => {
+    if (["stylesheet", "font", "script"].includes(request.resourceType()) && /^https?:/.test(request.url())) {
+      requests.push(request.url());
+    }
+  });
+
+  await page.goto("/");
+  const hasInstrumentSans = await page.evaluate(async () => {
+    const fonts = await document.fonts.ready;
+    return Array.from(fonts).some((font) => font.family.includes("Instrument Sans") && font.status === "loaded");
+  });
+
+  expect(hasInstrumentSans).toBe(true);
+  expect(requests).toEqual([]);
+});
+
 test("the homepage shows Ibrahim’s name and all contact and webring links", async ({ page }) => {
   await page.goto("/");
 
