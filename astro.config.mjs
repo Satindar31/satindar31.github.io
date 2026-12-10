@@ -6,5 +6,6 @@ import embedHomepageFont from "./scripts/embed-homepage-font.mjs";
 export default defineConfig({
   site: "https://satindar.is-a.dev",
   build: { inlineStylesheets: "always" },
+  scopedStyleStrategy: "class",
   integrations: [icon(), embedHomepageFont()],
 });

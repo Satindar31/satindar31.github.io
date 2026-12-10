@@ -13,7 +13,9 @@ const { title, description } = Astro.props;
     <meta charset="UTF-8" />
     <meta name="description" content={description} />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#faf9f6" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#faf9f6" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#181816" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
@@ -27,8 +29,8 @@ const { title, description } = Astro.props;
   @font-face {
     font-family: "Instrument Sans";
     src: url("/fonts/instrument-sans.woff2") format("woff2");
-    font-weight: 400 700;
-    font-display: block;
+    font-weight: 400 650;
+    font-display: swap;
   }
 
   *, ::before, ::after {
@@ -41,12 +43,23 @@ const { title, description } = Astro.props;
     --muted: #555755;
     --accent: #2a4a95;
     --rule: #dedbd3;
+    color-scheme: light dark;
     color: var(--ink);
     background: var(--paper);
     font-family: "Instrument Sans", system-ui, sans-serif;
     line-height: 1.5;
     -webkit-text-size-adjust: 100%;
     -webkit-tap-highlight-color: transparent;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #181816;
+      --ink: #f0eee8;
+      --muted: #aeaba2;
+      --accent: #9cb6ff;
+      --rule: #3a3934;
+    }
   }
 
   body {

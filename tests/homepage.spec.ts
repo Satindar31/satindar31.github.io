@@ -17,6 +17,22 @@ test("the homepage loads its styles and Instrument Sans without asset requests",
 
   expect(hasInstrumentSans).toBe(true);
   expect(requests).toEqual([]);
+  await expect(page.locator("script")).toHaveCount(0);
+  await expect(page.locator('body > link[rel="stylesheet"]:last-child')).toHaveAttribute("href", /^data:text\/css,/);
+});
+
+test("the homepage follows the system color scheme on load and when it changes", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "dark" });
+  await page.goto("/");
+
+  const root = page.locator("html");
+  await expect(root).toHaveCSS("color-scheme", "light dark");
+  await expect(root).toHaveCSS("background-color", "rgb(24, 24, 22)");
+  await expect(root).toHaveCSS("color", "rgb(240, 238, 232)");
+
+  await page.emulateMedia({ colorScheme: "light" });
+  await expect(root).toHaveCSS("background-color", "rgb(250, 249, 246)");
+  await expect(root).toHaveCSS("color", "rgb(32, 33, 31)");
 });
 
 test("the homepage shows Ibrahim’s name and all contact and webring links", async ({ page }) => {
